@@ -41,9 +41,14 @@
   </main>
   <footer><div class="footer-brand">DULAZ RHYTHM</div>© <span id="year"></span> DULAZ RHYTHM · ALL RIGHTS RESERVED</footer>
   <script>
-    const feedPath = './data/videos.json';
     const grid = document.getElementById('songs'), search = document.getElementById('search'), count = document.getElementById('count');
-    let videos = [];
+    let videos = [
+      {title:"DulaZ Rhythm - Song 01", youtubeId:"K0_3cxhbV_M", thumbnail:"https://i.ytimg.com/vi/K0_3cxhbV_M/hqdefault.jpg", url:"https://youtu.be/K0_3cxhbV_M", published:"2026"},
+      {title:"DulaZ Rhythm - Song 02", youtubeId:"hPhHoKeu9OE", thumbnail:"https://i.ytimg.com/vi/hPhHoKeu9OE/hqdefault.jpg", url:"https://youtu.be/hPhHoKeu9OE", published:"2026"},
+      {title:"DulaZ Rhythm - Song 03", youtubeId:"VgczEFb_XE8", thumbnail:"https://i.ytimg.com/vi/VgczEFb_XE8/hqdefault.jpg", url:"https://youtu.be/VgczEFb_XE8", published:"2026"},
+      {title:"DulaZ Rhythm - Song 04", youtubeId:"66gK8-6FIOM", thumbnail:"https://i.ytimg.com/vi/66gK8-6FIOM/hqdefault.jpg", url:"https://youtu.be/66gK8-6FIOM", published:"2026"},
+      {title:"DulaZ Rhythm - Song 05", youtubeId:"lcHYwL9P1oU", thumbnail:"https://i.ytimg.com/vi/lcHYwL9P1oU/hqdefault.jpg", url:"https://youtu.be/lcHYwL9P1oU", published:"2026"}
+    ];
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     function render(){
       const q=search.value.trim().toLowerCase(); const filtered=videos.filter(v=>v.title.toLowerCase().includes(q));
@@ -51,10 +56,6 @@
       if(!filtered.length){grid.innerHTML='<div class="empty">No songs found. Try another search.</div>';return;}
       grid.innerHTML=filtered.map(v=>`<article class="card"><a class="thumb" href="${esc(v.url)}" target="_blank" rel="noopener" aria-label="Listen to ${esc(v.title)} on YouTube"><img src="${esc(v.thumbnail)}" alt="${esc(v.title)} thumbnail" loading="lazy"><div class="play"><span>▶</span></div></a><div class="card-body"><div class="tag">DULAZ RHYTHM · RELEASE</div><h3 class="song-title">${esc(v.title)}</h3><div class="card-foot"><a class="listen" href="${esc(v.url)}" target="_blank" rel="noopener">Listen on YouTube ↗</a><span class="date">${esc(v.published || '')}</span></div></div></article>`).join('');
     }
-    async function load(){
-      try{const r=await fetch(feedPath+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('feed');const d=await r.json();videos=Array.isArray(d.items)?d.items:[];render();}
-      catch(e){grid.innerHTML='<div class="empty">Music updates are being prepared. Please visit the YouTube channel for the latest releases.</div>';count.textContent='DULAZ RHYTHM';}
-    }
-    search.addEventListener('input',render);document.getElementById('year').textContent=new Date().getFullYear();load();
+    search.addEventListener('input',render);document.getElementById('year').textContent=new Date().getFullYear();render();
   </script>
 </body></html>
